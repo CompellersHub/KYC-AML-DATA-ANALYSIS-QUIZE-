@@ -206,7 +206,7 @@ const Index = () => {
               <div className="w-12 h-12 bg-primary/10 rounded-lg mx-auto flex items-center justify-center mb-3">
                 <BookOpen className="h-6 w-6 text-primary" />
               </div>
-              <h3 className="font-bold text-lg text-foreground mb-2">150+ Questions</h3>
+              <h3 className="font-bold text-lg text-foreground mb-2">300+ Questions</h3>
               <p className="text-muted-foreground">Comprehensive question bank</p>
             </div>
             <div className="text-center p-6 bg-secondary/5 rounded-xl border border-secondary/10">
