@@ -123,6 +123,16 @@ const Index = () => {
           showNext={true}
           selectedAnswer={currentResult?.selectedAnswer}
           showResult={!!currentResult}
+          onSave={() => {
+            // Save progress and return to categories
+            setShowResults(false);
+            setCurrentCategory(null);
+            setCurrentQuestionIndex(0);
+          }}
+          onSubmit={() => {
+            // Submit quiz and show results
+            setShowResults(true);
+          }}
         />
       </div>
     );

@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Question } from "@/data/quizData";
 import { Progress } from "@/components/ui/progress";
-import { CheckCircle, XCircle, ArrowLeft, ArrowRight, Clock, Target } from "lucide-react";
+import { CheckCircle, XCircle, ArrowLeft, ArrowRight, Clock, Target, Save, Send } from "lucide-react";
 
 interface QuizQuestionProps {
   question: Question;
@@ -16,6 +16,8 @@ interface QuizQuestionProps {
   showNext: boolean;
   selectedAnswer?: number;
   showResult?: boolean;
+  onSave?: () => void;
+  onSubmit?: () => void;
 }
 
 export const QuizQuestion = ({
@@ -28,7 +30,9 @@ export const QuizQuestion = ({
   showPrevious,
   showNext,
   selectedAnswer,
-  showResult = false
+  showResult = false,
+  onSave,
+  onSubmit
 }: QuizQuestionProps) => {
   const [localSelectedAnswer, setLocalSelectedAnswer] = useState<number | undefined>(selectedAnswer);
   const [hasAnswered, setHasAnswered] = useState(showResult);
@@ -181,6 +185,33 @@ export const QuizQuestion = ({
               <h4 className="font-bold text-lg text-card-foreground">Explanation</h4>
             </div>
             <p className="text-muted-foreground leading-relaxed text-lg">{question.explanation}</p>
+          </div>
+        )}
+
+        {/* Submit and Save buttons */}
+        {(onSave || onSubmit) && (
+          <div className="flex justify-center space-x-4 mb-6 p-4 bg-muted/20 rounded-xl border border-border/30">
+            {onSave && (
+              <Button
+                variant="outline"
+                onClick={onSave}
+                className="flex items-center space-x-2 px-6 py-3 hover:scale-105 transition-transform duration-200 hover:bg-accent/10"
+                size="lg"
+              >
+                <Save className="h-5 w-5" />
+                <span>Save & Exit</span>
+              </Button>
+            )}
+            {onSubmit && (
+              <Button
+                onClick={onSubmit}
+                className="flex items-center space-x-2 px-6 py-3 hover:scale-105 transition-transform duration-200 shadow-lg"
+                size="lg"
+              >
+                <Send className="h-5 w-5" />
+                <span>Submit Quiz</span>
+              </Button>
+            )}
           </div>
         )}
 
