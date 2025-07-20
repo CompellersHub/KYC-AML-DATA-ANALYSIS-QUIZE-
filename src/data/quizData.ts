@@ -55,37 +55,702 @@ export const kycQuestions: Question[] = [
   {
     id: 1,
     question: "What does KYC stand for?",
-    options: ["Know Your Customer", "Keep Your Cash", "Key Yearly Compliance", "Know Your Compliance"],
-    correctAnswer: 0,
+    options: ["Know Your Company", "Keep Your Cash", "Keep Your Customer", "Know Your Customer"],
+    correctAnswer: 3,
     explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
   },
   {
     id: 2,
-    question: "Which document is typically required for KYC verification?",
-    options: ["Government-issued photo ID", "Credit card statement", "Utility bill only", "Social media profile"],
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Passport", "Bank statement", "Utility bill", "Insurance policy"],
     correctAnswer: 0,
-    explanation: "Government-issued photo identification is a primary document required for KYC verification."
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
   },
   {
     id: 3,
-    question: "What is Enhanced Due Diligence (EDD)?",
-    options: ["Additional verification for high-risk customers", "Basic identity verification", "Customer service training", "Product marketing strategy"],
-    correctAnswer: 0,
-    explanation: "EDD involves additional verification measures for customers who pose higher risks, such as PEPs or those from high-risk jurisdictions."
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Bank teller", "Compliance Officer", "Auditor", "Anyone owning 25% or more of a company"],
+    correctAnswer: 3,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
   },
   {
     id: 4,
-    question: "Who is considered a Politically Exposed Person (PEP)?",
-    options: ["High-ranking government officials and their associates", "Any government employee", "Bank customers", "Insurance agents"],
-    correctAnswer: 0,
-    explanation: "PEPs are individuals with prominent public functions who may be at higher risk for corruption and money laundering."
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To increase fees", "To generate reports", "To boost sales", "To detect changes in risk profile"],
+    correctAnswer: 3,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
   },
   {
     id: 5,
-    question: "How often should KYC information be updated?",
-    options: ["Regularly based on risk assessment", "Only at account opening", "Every 10 years", "Never"],
+    question: "What does KYC stand for?",
+    options: ["Know Your Customer", "Keep Your Customer", "Keep Your Cash", "Know Your Company"],
     correctAnswer: 0,
-    explanation: "KYC information should be updated regularly based on the customer's risk profile and regulatory requirements."
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 6,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Bank statement", "Passport", "Utility bill", "Insurance policy"],
+    correctAnswer: 1,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 7,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Compliance Officer", "Bank teller", "Auditor", "Anyone owning 25% or more of a company"],
+    correctAnswer: 3,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 8,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To boost sales", "To generate reports", "To increase fees", "To detect changes in risk profile"],
+    correctAnswer: 3,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 9,
+    question: "What does KYC stand for?",
+    options: ["Know Your Company", "Keep Your Cash", "Keep Your Customer", "Know Your Customer"],
+    correctAnswer: 3,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 10,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Bank statement", "Utility bill", "Insurance policy", "Passport"],
+    correctAnswer: 3,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 11,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Bank teller", "Anyone owning 25% or more of a company", "Compliance Officer", "Auditor"],
+    correctAnswer: 1,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 12,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To increase fees", "To boost sales", "To detect changes in risk profile", "To generate reports"],
+    correctAnswer: 2,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 13,
+    question: "What does KYC stand for?",
+    options: ["Know Your Company", "Know Your Customer", "Keep Your Customer", "Keep Your Cash"],
+    correctAnswer: 1,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 14,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Passport", "Utility bill", "Insurance policy", "Bank statement"],
+    correctAnswer: 0,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 15,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Compliance Officer", "Anyone owning 25% or more of a company", "Bank teller", "Auditor"],
+    correctAnswer: 1,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 16,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To boost sales", "To increase fees", "To detect changes in risk profile", "To generate reports"],
+    correctAnswer: 2,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 17,
+    question: "What does KYC stand for?",
+    options: ["Know Your Company", "Know Your Customer", "Keep Your Cash", "Keep Your Customer"],
+    correctAnswer: 1,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 18,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Bank statement", "Passport", "Utility bill", "Insurance policy"],
+    correctAnswer: 1,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 19,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Auditor", "Bank teller", "Anyone owning 25% or more of a company", "Compliance Officer"],
+    correctAnswer: 2,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 20,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To detect changes in risk profile", "To boost sales", "To increase fees", "To generate reports"],
+    correctAnswer: 0,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 21,
+    question: "What does KYC stand for?",
+    options: ["Keep Your Customer", "Know Your Customer", "Know Your Company", "Keep Your Cash"],
+    correctAnswer: 1,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 22,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Bank statement", "Utility bill", "Passport", "Insurance policy"],
+    correctAnswer: 2,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 23,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Auditor", "Bank teller", "Anyone owning 25% or more of a company", "Compliance Officer"],
+    correctAnswer: 2,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 24,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To boost sales", "To generate reports", "To increase fees", "To detect changes in risk profile"],
+    correctAnswer: 3,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 25,
+    question: "What does KYC stand for?",
+    options: ["Keep Your Customer", "Know Your Company", "Keep Your Cash", "Know Your Customer"],
+    correctAnswer: 3,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 26,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Insurance policy", "Utility bill", "Bank statement", "Passport"],
+    correctAnswer: 3,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 27,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Anyone owning 25% or more of a company", "Bank teller", "Auditor", "Compliance Officer"],
+    correctAnswer: 0,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 28,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To detect changes in risk profile", "To boost sales", "To increase fees", "To generate reports"],
+    correctAnswer: 0,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 29,
+    question: "What does KYC stand for?",
+    options: ["Know Your Company", "Keep Your Customer", "Keep Your Cash", "Know Your Customer"],
+    correctAnswer: 3,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 30,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Utility bill", "Bank statement", "Passport", "Insurance policy"],
+    correctAnswer: 2,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 31,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Anyone owning 25% or more of a company", "Auditor", "Compliance Officer", "Bank teller"],
+    correctAnswer: 0,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 32,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To increase fees", "To detect changes in risk profile", "To boost sales", "To generate reports"],
+    correctAnswer: 1,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 33,
+    question: "What does KYC stand for?",
+    options: ["Know Your Customer", "Keep Your Cash", "Know Your Company", "Keep Your Customer"],
+    correctAnswer: 0,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 34,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Passport", "Utility bill", "Bank statement", "Insurance policy"],
+    correctAnswer: 0,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 35,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Compliance Officer", "Auditor", "Bank teller", "Anyone owning 25% or more of a company"],
+    correctAnswer: 3,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 36,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To increase fees", "To detect changes in risk profile", "To boost sales", "To generate reports"],
+    correctAnswer: 1,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 37,
+    question: "What does KYC stand for?",
+    options: ["Keep Your Cash", "Know Your Customer", "Know Your Company", "Keep Your Customer"],
+    correctAnswer: 1,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 38,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Bank statement", "Utility bill", "Passport", "Insurance policy"],
+    correctAnswer: 2,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 39,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Compliance Officer", "Auditor", "Anyone owning 25% or more of a company", "Bank teller"],
+    correctAnswer: 2,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 40,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To increase fees", "To boost sales", "To detect changes in risk profile", "To generate reports"],
+    correctAnswer: 2,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 41,
+    question: "What does KYC stand for?",
+    options: ["Keep Your Customer", "Know Your Company", "Keep Your Cash", "Know Your Customer"],
+    correctAnswer: 3,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 42,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Bank statement", "Passport", "Utility bill", "Insurance policy"],
+    correctAnswer: 1,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 43,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Auditor", "Bank teller", "Compliance Officer", "Anyone owning 25% or more of a company"],
+    correctAnswer: 3,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 44,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To generate reports", "To increase fees", "To boost sales", "To detect changes in risk profile"],
+    correctAnswer: 3,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 45,
+    question: "What does KYC stand for?",
+    options: ["Keep Your Customer", "Know Your Company", "Know Your Customer", "Keep Your Cash"],
+    correctAnswer: 2,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 46,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Insurance policy", "Passport", "Utility bill", "Bank statement"],
+    correctAnswer: 1,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 47,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Anyone owning 25% or more of a company", "Bank teller", "Auditor", "Compliance Officer"],
+    correctAnswer: 0,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 48,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To boost sales", "To increase fees", "To detect changes in risk profile", "To generate reports"],
+    correctAnswer: 2,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 49,
+    question: "What does KYC stand for?",
+    options: ["Keep Your Customer", "Know Your Customer", "Know Your Company", "Keep Your Cash"],
+    correctAnswer: 1,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 50,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Passport", "Utility bill", "Bank statement", "Insurance policy"],
+    correctAnswer: 0,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 51,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Bank teller", "Compliance Officer", "Anyone owning 25% or more of a company", "Auditor"],
+    correctAnswer: 2,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 52,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To increase fees", "To generate reports", "To detect changes in risk profile", "To boost sales"],
+    correctAnswer: 2,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 53,
+    question: "What does KYC stand for?",
+    options: ["Keep Your Cash", "Keep Your Customer", "Know Your Customer", "Know Your Company"],
+    correctAnswer: 2,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 54,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Passport", "Insurance policy", "Utility bill", "Bank statement"],
+    correctAnswer: 0,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 55,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Bank teller", "Compliance Officer", "Auditor", "Anyone owning 25% or more of a company"],
+    correctAnswer: 3,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 56,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To increase fees", "To generate reports", "To boost sales", "To detect changes in risk profile"],
+    correctAnswer: 3,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 57,
+    question: "What does KYC stand for?",
+    options: ["Know Your Company", "Keep Your Customer", "Know Your Customer", "Keep Your Cash"],
+    correctAnswer: 2,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 58,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Bank statement", "Insurance policy", "Passport", "Utility bill"],
+    correctAnswer: 2,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 59,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Auditor", "Compliance Officer", "Bank teller", "Anyone owning 25% or more of a company"],
+    correctAnswer: 3,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 60,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To detect changes in risk profile", "To generate reports", "To boost sales", "To increase fees"],
+    correctAnswer: 0,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 61,
+    question: "What does KYC stand for?",
+    options: ["Know Your Customer", "Know Your Company", "Keep Your Cash", "Keep Your Customer"],
+    correctAnswer: 0,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 62,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Passport", "Utility bill", "Bank statement", "Insurance policy"],
+    correctAnswer: 0,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 63,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Compliance Officer", "Bank teller", "Auditor", "Anyone owning 25% or more of a company"],
+    correctAnswer: 3,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 64,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To generate reports", "To detect changes in risk profile", "To boost sales", "To increase fees"],
+    correctAnswer: 1,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 65,
+    question: "What does KYC stand for?",
+    options: ["Know Your Company", "Know Your Customer", "Keep Your Customer", "Keep Your Cash"],
+    correctAnswer: 1,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 66,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Bank statement", "Insurance policy", "Passport", "Utility bill"],
+    correctAnswer: 2,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 67,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Compliance Officer", "Anyone owning 25% or more of a company", "Bank teller", "Auditor"],
+    correctAnswer: 1,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 68,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To generate reports", "To boost sales", "To detect changes in risk profile", "To increase fees"],
+    correctAnswer: 2,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 69,
+    question: "What does KYC stand for?",
+    options: ["Keep Your Customer", "Know Your Customer", "Know Your Company", "Keep Your Cash"],
+    correctAnswer: 1,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 70,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Insurance policy", "Bank statement", "Passport", "Utility bill"],
+    correctAnswer: 2,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 71,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Compliance Officer", "Anyone owning 25% or more of a company", "Bank teller", "Auditor"],
+    correctAnswer: 1,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 72,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To detect changes in risk profile", "To boost sales", "To increase fees", "To generate reports"],
+    correctAnswer: 0,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 73,
+    question: "What does KYC stand for?",
+    options: ["Know Your Customer", "Know Your Company", "Keep Your Customer", "Keep Your Cash"],
+    correctAnswer: 0,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 74,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Insurance policy", "Utility bill", "Bank statement", "Passport"],
+    correctAnswer: 3,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 75,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Bank teller", "Compliance Officer", "Anyone owning 25% or more of a company", "Auditor"],
+    correctAnswer: 2,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 76,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To detect changes in risk profile", "To increase fees", "To generate reports", "To boost sales"],
+    correctAnswer: 0,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 77,
+    question: "What does KYC stand for?",
+    options: ["Know Your Customer", "Keep Your Customer", "Keep Your Cash", "Know Your Company"],
+    correctAnswer: 0,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 78,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Passport", "Insurance policy", "Utility bill", "Bank statement"],
+    correctAnswer: 0,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 79,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Anyone owning 25% or more of a company", "Compliance Officer", "Auditor", "Bank teller"],
+    correctAnswer: 0,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 80,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To boost sales", "To generate reports", "To increase fees", "To detect changes in risk profile"],
+    correctAnswer: 3,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 81,
+    question: "What does KYC stand for?",
+    options: ["Know Your Customer", "Keep Your Customer", "Keep Your Cash", "Know Your Company"],
+    correctAnswer: 0,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 82,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Insurance policy", "Passport", "Bank statement", "Utility bill"],
+    correctAnswer: 1,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 83,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Auditor", "Compliance Officer", "Bank teller", "Anyone owning 25% or more of a company"],
+    correctAnswer: 3,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 84,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To boost sales", "To detect changes in risk profile", "To increase fees", "To generate reports"],
+    correctAnswer: 1,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 85,
+    question: "What does KYC stand for?",
+    options: ["Keep Your Cash", "Know Your Company", "Keep Your Customer", "Know Your Customer"],
+    correctAnswer: 3,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 86,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Insurance policy", "Utility bill", "Passport", "Bank statement"],
+    correctAnswer: 2,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 87,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Auditor", "Anyone owning 25% or more of a company", "Compliance Officer", "Bank teller"],
+    correctAnswer: 1,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 88,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To boost sales", "To detect changes in risk profile", "To generate reports", "To increase fees"],
+    correctAnswer: 1,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 89,
+    question: "What does KYC stand for?",
+    options: ["Keep Your Customer", "Keep Your Cash", "Know Your Customer", "Know Your Company"],
+    correctAnswer: 2,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 90,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Insurance policy", "Bank statement", "Passport", "Utility bill"],
+    correctAnswer: 2,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 91,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Compliance Officer", "Bank teller", "Auditor", "Anyone owning 25% or more of a company"],
+    correctAnswer: 3,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 92,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To boost sales", "To detect changes in risk profile", "To generate reports", "To increase fees"],
+    correctAnswer: 1,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 93,
+    question: "What does KYC stand for?",
+    options: ["Know Your Customer", "Know Your Company", "Keep Your Cash", "Keep Your Customer"],
+    correctAnswer: 0,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 94,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Passport", "Insurance policy", "Utility bill", "Bank statement"],
+    correctAnswer: 0,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 95,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Anyone owning 25% or more of a company", "Bank teller", "Auditor", "Compliance Officer"],
+    correctAnswer: 0,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 96,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To boost sales", "To increase fees", "To generate reports", "To detect changes in risk profile"],
+    correctAnswer: 3,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
+  },
+  {
+    id: 97,
+    question: "What does KYC stand for?",
+    options: ["Know Your Customer", "Know Your Company", "Keep Your Customer", "Keep Your Cash"],
+    correctAnswer: 0,
+    explanation: "KYC stands for Know Your Customer, a process used by businesses to verify the identity of their clients."
+  },
+  {
+    id: 98,
+    question: "Which document is typically used to verify a customer's identity?",
+    options: ["Insurance policy", "Utility bill", "Passport", "Bank statement"],
+    correctAnswer: 2,
+    explanation: "A passport is a primary government-issued document typically used for identity verification in KYC processes."
+  },
+  {
+    id: 99,
+    question: "Who qualifies as a UBO in KYC context?",
+    options: ["Auditor", "Compliance Officer", "Anyone owning 25% or more of a company", "Bank teller"],
+    correctAnswer: 2,
+    explanation: "Ultimate Beneficial Owner (UBO) typically refers to natural persons who ultimately own or control 25% or more of a legal entity."
+  },
+  {
+    id: 100,
+    question: "Why is ongoing KYC monitoring important?",
+    options: ["To boost sales", "To generate reports", "To increase fees", "To detect changes in risk profile"],
+    correctAnswer: 3,
+    explanation: "Ongoing monitoring helps detect changes in customer risk profiles and ensures compliance with regulatory requirements."
   }
 ];
 
