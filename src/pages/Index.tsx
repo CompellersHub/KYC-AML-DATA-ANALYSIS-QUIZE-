@@ -2,9 +2,11 @@ import { useState } from "react";
 import { QuizCard } from "@/components/QuizCard";
 import { QuizQuestion } from "@/components/QuizQuestion";
 import { QuizResults } from "@/components/QuizResults";
-import { quizCategories, Question } from "@/data/quizData";
+import { RoleSelector } from "@/components/RoleSelector";
+import { FacilitatorDashboard } from "@/components/FacilitatorDashboard";
+import { quizCategories, QuizCategory } from "@/data/quizData";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, GraduationCap } from "lucide-react";
+import { ArrowLeft, BookOpen, Target, Trophy } from "lucide-react";
 
 interface QuizResult {
   questionId: number;
@@ -13,17 +15,15 @@ interface QuizResult {
 }
 
 const Index = () => {
-  const [currentCategory, setCurrentCategory] = useState<string | null>(null);
+  const [userRole, setUserRole] = useState<'student' | 'facilitator' | null>(null);
+  const [currentCategory, setCurrentCategory] = useState<QuizCategory | null>(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [quizResults, setQuizResults] = useState<QuizResult[]>([]);
   const [showResults, setShowResults] = useState(false);
 
-  const selectedCategory = currentCategory 
-    ? quizCategories.find(cat => cat.id === currentCategory)
-    : null;
-
   const handleStartQuiz = (categoryId: string) => {
-    setCurrentCategory(categoryId);
+    const category = quizCategories.find(cat => cat.id === categoryId);
+    setCurrentCategory(category || null);
     setCurrentQuestionIndex(0);
     setQuizResults([]);
     setShowResults(false);
@@ -50,9 +50,9 @@ const Index = () => {
   };
 
   const handleNext = () => {
-    if (!selectedCategory) return;
+    if (!currentCategory) return;
     
-    if (currentQuestionIndex < selectedCategory.questions.length - 1) {
+    if (currentQuestionIndex < currentCategory.questions.length - 1) {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     } else {
       setShowResults(true);
@@ -65,32 +65,44 @@ const Index = () => {
     }
   };
 
-  const getCurrentQuestionResult = () => {
-    if (!selectedCategory) return undefined;
-    const currentQuestion = selectedCategory.questions[currentQuestionIndex];
+  // Show role selector if no role is selected
+  if (!userRole) {
+    return <RoleSelector onSelectRole={setUserRole} />;
+  }
+
+  // Show facilitator dashboard
+  if (userRole === 'facilitator') {
+    return <FacilitatorDashboard />;
+  }
+
+  const getCurrentQuestionResult = (): QuizResult | undefined => {
+    if (!currentCategory) return undefined;
+    const currentQuestion = currentCategory.questions[currentQuestionIndex];
     return quizResults.find(result => result.questionId === currentQuestion.id);
   };
 
-  if (showResults && selectedCategory) {
+  // Show quiz results
+  if (showResults && currentCategory) {
     return (
       <div className="min-h-screen bg-background py-8 px-4">
         <QuizResults
-          categoryName={selectedCategory.name}
+          categoryName={currentCategory.name}
           results={quizResults}
-          totalQuestions={selectedCategory.questions.length}
-          onRestart={() => handleStartQuiz(selectedCategory.id)}
+          totalQuestions={currentCategory.questions.length}
+          onRestart={() => handleStartQuiz(currentCategory.id)}
           onBackToHome={handleBackToCategories}
         />
       </div>
     );
   }
 
-  if (currentCategory && selectedCategory) {
-    const currentQuestion = selectedCategory.questions[currentQuestionIndex];
+  // Show quiz question
+  if (currentCategory) {
+    const currentQuestion = currentCategory.questions[currentQuestionIndex];
     const currentResult = getCurrentQuestionResult();
 
     return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-background to-secondary/10 py-8 px-4">
+      <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20 py-8 px-4">
         <div className="max-w-5xl mx-auto mb-8">
           <div className="flex items-center justify-between mb-6">
             <Button
@@ -104,18 +116,25 @@ const Index = () => {
             </Button>
             
             <div className="text-center">
-              <h1 className="text-2xl font-bold text-foreground mb-1">{selectedCategory.name}</h1>
+              <h1 className="text-2xl font-bold text-foreground mb-1">{currentCategory.name}</h1>
               <p className="text-muted-foreground">Assessment in Progress</p>
             </div>
             
-            <div className="w-32" />
+            <Button 
+              variant="outline"
+              onClick={() => setUserRole(null)}
+              className="flex items-center space-x-2"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>Switch Role</span>
+            </Button>
           </div>
         </div>
         
         <QuizQuestion
           question={currentQuestion}
           questionNumber={currentQuestionIndex + 1}
-          totalQuestions={selectedCategory.questions.length}
+          totalQuestions={currentCategory.questions.length}
           onAnswer={handleAnswer}
           onNext={handleNext}
           onPrevious={handlePrevious}
@@ -124,13 +143,12 @@ const Index = () => {
           selectedAnswer={currentResult?.selectedAnswer}
           showResult={!!currentResult}
           onSave={() => {
-            // Save progress and return to categories
             setShowResults(false);
             setCurrentCategory(null);
             setCurrentQuestionIndex(0);
+            setUserRole(null);
           }}
           onSubmit={() => {
-            // Submit quiz and show results
             setShowResults(true);
           }}
         />
@@ -138,71 +156,84 @@ const Index = () => {
     );
   }
 
+  // Student dashboard - main categories view
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-secondary/20 py-12 px-4">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16 animate-slide-up">
-          <div className="flex justify-center mb-8">
-            <div className="relative">
-              <div className="absolute inset-0 gradient-primary rounded-full blur-lg opacity-30 animate-pulse"></div>
-              <div className="relative p-6 bg-card rounded-full shadow-xl border">
-                <GraduationCap className="h-16 w-16 text-primary" />
-              </div>
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
+      <div className="border-b bg-card/80 backdrop-blur-sm sticky top-0 z-10">
+        <div className="max-w-6xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold titans-gradient bg-clip-text text-transparent">
+                Titans Careers
+              </h1>
+              <p className="text-muted-foreground">AML Training & Certification Platform</p>
             </div>
+            <Button 
+              variant="outline"
+              onClick={() => setUserRole(null)}
+              className="flex items-center space-x-2"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>Switch Role</span>
+            </Button>
           </div>
-          <h1 className="text-6xl font-bold mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Compliance Training Platform
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Master Anti-Money Laundering, Know Your Customer, and Sanctions compliance with our comprehensive assessment platform.
-          </p>
+        </div>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-6 py-8">
+        <div className="text-center mb-12">
+          <div className="mb-6">
+            <div className="w-20 h-20 bg-primary/10 rounded-full mx-auto flex items-center justify-center mb-4 titans-shadow">
+              <Target className="h-10 w-10 text-primary" />
+            </div>
+            <h1 className="text-4xl font-bold text-foreground mb-4">
+              AML Assessment Platform
+            </h1>
+            <p className="text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
+              Master Anti-Money Laundering compliance with our comprehensive training modules
+            </p>
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {quizCategories.map((category, index) => (
-            <div 
-              key={category.id} 
-              className="animate-scale-in"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
+        <div className="glass rounded-3xl p-8 mb-12 titans-shadow border border-border/50">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl font-bold text-foreground mb-4">Professional AML Training</h2>
+            <p className="text-lg text-muted-foreground">Choose your assessment module and begin your certification journey</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div className="text-center p-6 bg-primary/5 rounded-xl border border-primary/10">
+              <div className="w-12 h-12 bg-primary/10 rounded-lg mx-auto flex items-center justify-center mb-3">
+                <BookOpen className="h-6 w-6 text-primary" />
+              </div>
+              <h3 className="font-bold text-lg text-foreground mb-2">150+ Questions</h3>
+              <p className="text-muted-foreground">Comprehensive question bank</p>
+            </div>
+            <div className="text-center p-6 bg-secondary/5 rounded-xl border border-secondary/10">
+              <div className="w-12 h-12 bg-secondary/10 rounded-lg mx-auto flex items-center justify-center mb-3">
+                <Target className="h-6 w-6 text-secondary" />
+              </div>
+              <h3 className="font-bold text-lg text-foreground mb-2">Real-time Progress</h3>
+              <p className="text-muted-foreground">Track your learning journey</p>
+            </div>
+            <div className="text-center p-6 bg-accent/5 rounded-xl border border-accent/10">
+              <div className="w-12 h-12 bg-accent/10 rounded-lg mx-auto flex items-center justify-center mb-3">
+                <Trophy className="h-6 w-6 text-accent" />
+              </div>
+              <h3 className="font-bold text-lg text-foreground mb-2">Certification</h3>
+              <p className="text-muted-foreground">Professional recognition</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {quizCategories.map((category) => (
               <QuizCard
+                key={category.id}
                 category={category}
                 onStart={handleStartQuiz}
                 completedQuestions={0}
               />
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center animate-fade-in">
-          <div className="glass p-8 rounded-2xl shadow-xl border">
-            <h2 className="text-3xl font-bold mb-6 text-card-foreground">Platform Overview</h2>
-            <p className="text-muted-foreground mb-8 max-w-2xl mx-auto leading-relaxed">
-              Enhance your compliance expertise with our interactive training modules designed for financial professionals.
-            </p>
-            <div className="grid md:grid-cols-3 gap-8">
-              <div className="group">
-                <div className="relative mb-4">
-                  <div className="text-4xl font-bold gradient-primary bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300">300</div>
-                  <div className="absolute inset-0 gradient-primary rounded-full blur-xl opacity-20 scale-150"></div>
-                </div>
-                <p className="text-sm font-medium text-muted-foreground">Total Questions</p>
-              </div>
-              <div className="group">
-                <div className="relative mb-4">
-                  <div className="text-4xl font-bold gradient-primary bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300">3</div>
-                  <div className="absolute inset-0 gradient-primary rounded-full blur-xl opacity-20 scale-150"></div>
-                </div>
-                <p className="text-sm font-medium text-muted-foreground">Specialized Modules</p>
-              </div>
-              <div className="group">
-                <div className="relative mb-4">
-                  <div className="text-4xl font-bold gradient-primary bg-clip-text text-transparent group-hover:scale-110 transition-transform duration-300">∞</div>
-                  <div className="absolute inset-0 gradient-primary rounded-full blur-xl opacity-20 scale-150"></div>
-                </div>
-                <p className="text-sm font-medium text-muted-foreground">Practice Attempts</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>

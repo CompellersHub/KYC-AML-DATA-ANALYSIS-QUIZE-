@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,48 +9,56 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 220 15% 98%;
-    --foreground: 220 25% 12%;
+    /* Titans Careers Brand Colors */
+    --background: 210 25% 98%;
+    --foreground: 215 25% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 25% 12%;
+    --card-foreground: 215 25% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 25% 12%;
+    --popover-foreground: 215 25% 15%;
 
-    --primary: 262 83% 58%;
-    --primary-foreground: 0 0% 100%;
+    /* Primary - Titans Navy */
+    --primary: 215 100% 13%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 215 80% 25%;
 
-    --secondary: 220 15% 96%;
-    --secondary-foreground: 220 25% 20%;
+    /* Secondary - Titans Blue */
+    --secondary: 205 100% 35%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 220 12% 95%;
-    --muted-foreground: 220 15% 45%;
+    /* Accent - Titans Red */
+    --accent: 0 84% 55%;
+    --accent-foreground: 0 0% 98%;
 
-    --accent: 210 95% 65%;
-    --accent-foreground: 220 25% 12%;
+    /* Silver/Gray tones */
+    --muted: 210 20% 95%;
+    --muted-foreground: 215 15% 45%;
 
-    --success: 142 76% 36%;
-    --success-foreground: 0 0% 100%;
+    --success: 138 76% 40%;
+    --success-foreground: 0 0% 98%;
 
-    --warning: 38 92% 50%;
-    --warning-foreground: 220 25% 12%;
+    --warning: 43 96% 50%;
+    --warning-foreground: 215 25% 15%;
 
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 262 83% 58%;
+    --border: 210 15% 88%;
+    --input: 210 15% 88%;
+    --ring: 215 100% 13%;
 
     --radius: 0.75rem;
 
-    /* Modern gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
-    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--muted)));
-    --gradient-success: linear-gradient(135deg, hsl(var(--success)), hsl(142 76% 45%));
+    /* Titans gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--accent)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 50%, hsl(var(--accent)) 100%);
     
-    /* Shadows */
+    /* Shadows with Titans colors */
+    --shadow-primary: 0 10px 30px -10px hsl(var(--primary) / 0.3);
+    --shadow-accent: 0 10px 20px -5px hsl(var(--accent) / 0.2);
     --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
@@ -61,20 +70,13 @@ All colors MUST be HSL.
     --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
 
     --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
+    --sidebar-foreground: 215 25% 15%;
+    --sidebar-primary: 215 100% 13%;
     --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 210 20% 95%;
+    --sidebar-accent-foreground: 215 25% 15%;
+    --sidebar-border: 210 15% 88%;
+    --sidebar-ring: 215 100% 13%;
   }
 
   .dark {
@@ -122,13 +124,22 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-foreground antialiased font-['Inter',sans-serif];
+    font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
 
 @layer utilities {
   .glass {
-    @apply bg-white/80 backdrop-blur-md border border-white/20;
+    @apply bg-white/10 backdrop-blur-lg border border-white/20;
+  }
+  
+  .titans-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  .titans-shadow {
+    box-shadow: var(--shadow-primary);
   }
   
   .gradient-primary {
@@ -137,10 +148,6 @@ All colors MUST be HSL.
   
   .gradient-secondary {
     background: var(--gradient-secondary);
-  }
-  
-  .gradient-success {
-    background: var(--gradient-success);
   }
   
   .shadow-glow {
