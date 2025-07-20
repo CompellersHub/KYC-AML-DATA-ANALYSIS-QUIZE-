@@ -48,6 +48,706 @@ export const amlQuestions: Question[] = [
     options: ["To verify customer identity and assess risk", "To sell products to customers", "To process transactions faster", "To reduce operational costs"],
     correctAnswer: 0,
     explanation: "CDD helps institutions understand their customers, verify identities, and assess the risk of illegal activities."
+  },
+  {
+    id: 6,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["To mitigate risks from high-risk customers", "For standard retail customers", "To improve customer service", "To satisfy marketing regulations"],
+    correctAnswer: 0,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 7,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Senior management approval", "Additional documentation", "Identifying source of wealth", "Lower frequency of monitoring"],
+    correctAnswer: 3,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 8,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Rely only on third-party reports", "Send gifts to build relationship", "Obtain senior management approval", "Ignore additional checks"],
+    correctAnswer: 2,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 9,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Local grocery store account", "High-value transaction from high-risk country", "Utility bill registration", "Student bank account"],
+    correctAnswer: 1,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 10,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["For standard retail customers", "To improve customer service", "To mitigate risks from high-risk customers", "To satisfy marketing regulations"],
+    correctAnswer: 2,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 11,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Senior management approval", "Identifying source of wealth", "Lower frequency of monitoring", "Additional documentation"],
+    correctAnswer: 2,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 12,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Rely only on third-party reports", "Obtain senior management approval", "Send gifts to build relationship", "Ignore additional checks"],
+    correctAnswer: 1,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 13,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Utility bill registration", "High-value transaction from high-risk country", "Local grocery store account", "Student bank account"],
+    correctAnswer: 1,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 14,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["To improve customer service", "To mitigate risks from high-risk customers", "For standard retail customers", "To satisfy marketing regulations"],
+    correctAnswer: 1,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 15,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Lower frequency of monitoring", "Identifying source of wealth", "Senior management approval", "Additional documentation"],
+    correctAnswer: 0,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 16,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Rely only on third-party reports", "Send gifts to build relationship", "Obtain senior management approval", "Ignore additional checks"],
+    correctAnswer: 2,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 17,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Student bank account", "Local grocery store account", "Utility bill registration", "High-value transaction from high-risk country"],
+    correctAnswer: 3,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 18,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["To satisfy marketing regulations", "To improve customer service", "For standard retail customers", "To mitigate risks from high-risk customers"],
+    correctAnswer: 3,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 19,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Additional documentation", "Identifying source of wealth", "Lower frequency of monitoring", "Senior management approval"],
+    correctAnswer: 2,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 20,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Obtain senior management approval", "Ignore additional checks", "Rely only on third-party reports", "Send gifts to build relationship"],
+    correctAnswer: 0,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 21,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Local grocery store account", "Student bank account", "Utility bill registration", "High-value transaction from high-risk country"],
+    correctAnswer: 3,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 22,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["For standard retail customers", "To mitigate risks from high-risk customers", "To satisfy marketing regulations", "To improve customer service"],
+    correctAnswer: 1,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 23,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Additional documentation", "Identifying source of wealth", "Senior management approval", "Lower frequency of monitoring"],
+    correctAnswer: 3,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 24,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Ignore additional checks", "Rely only on third-party reports", "Send gifts to build relationship", "Obtain senior management approval"],
+    correctAnswer: 3,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 25,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Student bank account", "Local grocery store account", "Utility bill registration", "High-value transaction from high-risk country"],
+    correctAnswer: 3,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 26,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["To mitigate risks from high-risk customers", "To improve customer service", "To satisfy marketing regulations", "For standard retail customers"],
+    correctAnswer: 0,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 27,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Additional documentation", "Senior management approval", "Identifying source of wealth", "Lower frequency of monitoring"],
+    correctAnswer: 3,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 28,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Rely only on third-party reports", "Ignore additional checks", "Obtain senior management approval", "Send gifts to build relationship"],
+    correctAnswer: 2,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 29,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Student bank account", "Local grocery store account", "Utility bill registration", "High-value transaction from high-risk country"],
+    correctAnswer: 3,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 30,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["For standard retail customers", "To mitigate risks from high-risk customers", "To improve customer service", "To satisfy marketing regulations"],
+    correctAnswer: 1,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 31,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Senior management approval", "Identifying source of wealth", "Additional documentation", "Lower frequency of monitoring"],
+    correctAnswer: 3,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 32,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Obtain senior management approval", "Ignore additional checks", "Send gifts to build relationship", "Rely only on third-party reports"],
+    correctAnswer: 0,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 33,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Student bank account", "Local grocery store account", "High-value transaction from high-risk country", "Utility bill registration"],
+    correctAnswer: 2,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 34,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["To improve customer service", "To mitigate risks from high-risk customers", "To satisfy marketing regulations", "For standard retail customers"],
+    correctAnswer: 1,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 35,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Identifying source of wealth", "Senior management approval", "Lower frequency of monitoring", "Additional documentation"],
+    correctAnswer: 2,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 36,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Send gifts to build relationship", "Ignore additional checks", "Rely only on third-party reports", "Obtain senior management approval"],
+    correctAnswer: 3,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 37,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Local grocery store account", "Utility bill registration", "High-value transaction from high-risk country", "Student bank account"],
+    correctAnswer: 2,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 38,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["To mitigate risks from high-risk customers", "To satisfy marketing regulations", "To improve customer service", "For standard retail customers"],
+    correctAnswer: 0,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 39,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Senior management approval", "Identifying source of wealth", "Lower frequency of monitoring", "Additional documentation"],
+    correctAnswer: 2,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 40,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Ignore additional checks", "Obtain senior management approval", "Rely only on third-party reports", "Send gifts to build relationship"],
+    correctAnswer: 1,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 41,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Student bank account", "High-value transaction from high-risk country", "Utility bill registration", "Local grocery store account"],
+    correctAnswer: 1,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 42,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["To satisfy marketing regulations", "For standard retail customers", "To improve customer service", "To mitigate risks from high-risk customers"],
+    correctAnswer: 3,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 43,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Senior management approval", "Identifying source of wealth", "Additional documentation", "Lower frequency of monitoring"],
+    correctAnswer: 3,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 44,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Ignore additional checks", "Send gifts to build relationship", "Rely only on third-party reports", "Obtain senior management approval"],
+    correctAnswer: 3,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 45,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Student bank account", "High-value transaction from high-risk country", "Local grocery store account", "Utility bill registration"],
+    correctAnswer: 1,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 46,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["For standard retail customers", "To mitigate risks from high-risk customers", "To improve customer service", "To satisfy marketing regulations"],
+    correctAnswer: 1,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 47,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Identifying source of wealth", "Senior management approval", "Additional documentation", "Lower frequency of monitoring"],
+    correctAnswer: 3,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 48,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Rely only on third-party reports", "Send gifts to build relationship", "Obtain senior management approval", "Ignore additional checks"],
+    correctAnswer: 2,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 49,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Student bank account", "Utility bill registration", "Local grocery store account", "High-value transaction from high-risk country"],
+    correctAnswer: 3,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 50,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["To satisfy marketing regulations", "For standard retail customers", "To improve customer service", "To mitigate risks from high-risk customers"],
+    correctAnswer: 3,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 51,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Identifying source of wealth", "Senior management approval", "Additional documentation", "Lower frequency of monitoring"],
+    correctAnswer: 3,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 52,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Send gifts to build relationship", "Ignore additional checks", "Rely only on third-party reports", "Obtain senior management approval"],
+    correctAnswer: 3,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 53,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Utility bill registration", "Student bank account", "Local grocery store account", "High-value transaction from high-risk country"],
+    correctAnswer: 3,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 54,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["To satisfy marketing regulations", "For standard retail customers", "To improve customer service", "To mitigate risks from high-risk customers"],
+    correctAnswer: 3,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 55,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Additional documentation", "Lower frequency of monitoring", "Identifying source of wealth", "Senior management approval"],
+    correctAnswer: 1,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 56,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Rely only on third-party reports", "Obtain senior management approval", "Ignore additional checks", "Send gifts to build relationship"],
+    correctAnswer: 1,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 57,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Student bank account", "Utility bill registration", "High-value transaction from high-risk country", "Local grocery store account"],
+    correctAnswer: 2,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 58,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["For standard retail customers", "To mitigate risks from high-risk customers", "To satisfy marketing regulations", "To improve customer service"],
+    correctAnswer: 1,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 59,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Senior management approval", "Lower frequency of monitoring", "Additional documentation", "Identifying source of wealth"],
+    correctAnswer: 1,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 60,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Send gifts to build relationship", "Rely only on third-party reports", "Obtain senior management approval", "Ignore additional checks"],
+    correctAnswer: 2,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 61,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Utility bill registration", "Local grocery store account", "High-value transaction from high-risk country", "Student bank account"],
+    correctAnswer: 2,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 62,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["To satisfy marketing regulations", "To mitigate risks from high-risk customers", "For standard retail customers", "To improve customer service"],
+    correctAnswer: 1,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 63,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Senior management approval", "Identifying source of wealth", "Additional documentation", "Lower frequency of monitoring"],
+    correctAnswer: 3,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 64,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Ignore additional checks", "Send gifts to build relationship", "Rely only on third-party reports", "Obtain senior management approval"],
+    correctAnswer: 3,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 65,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Student bank account", "Utility bill registration", "Local grocery store account", "High-value transaction from high-risk country"],
+    correctAnswer: 3,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 66,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["For standard retail customers", "To mitigate risks from high-risk customers", "To satisfy marketing regulations", "To improve customer service"],
+    correctAnswer: 1,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 67,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Lower frequency of monitoring", "Additional documentation", "Senior management approval", "Identifying source of wealth"],
+    correctAnswer: 0,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 68,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Send gifts to build relationship", "Obtain senior management approval", "Ignore additional checks", "Rely only on third-party reports"],
+    correctAnswer: 1,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 69,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Student bank account", "High-value transaction from high-risk country", "Local grocery store account", "Utility bill registration"],
+    correctAnswer: 1,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 70,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["For standard retail customers", "To improve customer service", "To mitigate risks from high-risk customers", "To satisfy marketing regulations"],
+    correctAnswer: 2,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 71,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Identifying source of wealth", "Lower frequency of monitoring", "Senior management approval", "Additional documentation"],
+    correctAnswer: 1,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 72,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Ignore additional checks", "Send gifts to build relationship", "Obtain senior management approval", "Rely only on third-party reports"],
+    correctAnswer: 2,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 73,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Student bank account", "High-value transaction from high-risk country", "Local grocery store account", "Utility bill registration"],
+    correctAnswer: 1,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 74,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["For standard retail customers", "To satisfy marketing regulations", "To improve customer service", "To mitigate risks from high-risk customers"],
+    correctAnswer: 3,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 75,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Senior management approval", "Additional documentation", "Lower frequency of monitoring", "Identifying source of wealth"],
+    correctAnswer: 2,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 76,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Send gifts to build relationship", "Rely only on third-party reports", "Ignore additional checks", "Obtain senior management approval"],
+    correctAnswer: 3,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 77,
+    question: "EDD is most likely required in which scenario?",
+    options: ["High-value transaction from high-risk country", "Student bank account", "Utility bill registration", "Local grocery store account"],
+    correctAnswer: 0,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 78,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["For standard retail customers", "To satisfy marketing regulations", "To improve customer service", "To mitigate risks from high-risk customers"],
+    correctAnswer: 3,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 79,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Identifying source of wealth", "Additional documentation", "Lower frequency of monitoring", "Senior management approval"],
+    correctAnswer: 2,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 80,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Send gifts to build relationship", "Obtain senior management approval", "Ignore additional checks", "Rely only on third-party reports"],
+    correctAnswer: 1,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 81,
+    question: "EDD is most likely required in which scenario?",
+    options: ["High-value transaction from high-risk country", "Local grocery store account", "Student bank account", "Utility bill registration"],
+    correctAnswer: 0,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 82,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["For standard retail customers", "To satisfy marketing regulations", "To improve customer service", "To mitigate risks from high-risk customers"],
+    correctAnswer: 3,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 83,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Senior management approval", "Additional documentation", "Identifying source of wealth", "Lower frequency of monitoring"],
+    correctAnswer: 3,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 84,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Rely only on third-party reports", "Ignore additional checks", "Send gifts to build relationship", "Obtain senior management approval"],
+    correctAnswer: 3,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 85,
+    question: "EDD is most likely required in which scenario?",
+    options: ["High-value transaction from high-risk country", "Student bank account", "Local grocery store account", "Utility bill registration"],
+    correctAnswer: 0,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 86,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["To mitigate risks from high-risk customers", "For standard retail customers", "To improve customer service", "To satisfy marketing regulations"],
+    correctAnswer: 0,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 87,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Additional documentation", "Senior management approval", "Lower frequency of monitoring", "Identifying source of wealth"],
+    correctAnswer: 2,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 88,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Obtain senior management approval", "Ignore additional checks", "Send gifts to build relationship", "Rely only on third-party reports"],
+    correctAnswer: 0,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 89,
+    question: "EDD is most likely required in which scenario?",
+    options: ["High-value transaction from high-risk country", "Student bank account", "Local grocery store account", "Utility bill registration"],
+    correctAnswer: 0,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 90,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["To mitigate risks from high-risk customers", "To satisfy marketing regulations", "For standard retail customers", "To improve customer service"],
+    correctAnswer: 0,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 91,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Identifying source of wealth", "Senior management approval", "Additional documentation", "Lower frequency of monitoring"],
+    correctAnswer: 3,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 92,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Ignore additional checks", "Obtain senior management approval", "Send gifts to build relationship", "Rely only on third-party reports"],
+    correctAnswer: 1,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 93,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Utility bill registration", "Student bank account", "Local grocery store account", "High-value transaction from high-risk country"],
+    correctAnswer: 3,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 94,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["To satisfy marketing regulations", "For standard retail customers", "To improve customer service", "To mitigate risks from high-risk customers"],
+    correctAnswer: 3,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 95,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Identifying source of wealth", "Lower frequency of monitoring", "Additional documentation", "Senior management approval"],
+    correctAnswer: 1,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 96,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Obtain senior management approval", "Send gifts to build relationship", "Ignore additional checks", "Rely only on third-party reports"],
+    correctAnswer: 0,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 97,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Utility bill registration", "Student bank account", "High-value transaction from high-risk country", "Local grocery store account"],
+    correctAnswer: 2,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 98,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["For standard retail customers", "To mitigate risks from high-risk customers", "To satisfy marketing regulations", "To improve customer service"],
+    correctAnswer: 1,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 99,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Lower frequency of monitoring", "Senior management approval", "Identifying source of wealth", "Additional documentation"],
+    correctAnswer: 0,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 100,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Send gifts to build relationship", "Rely only on third-party reports", "Ignore additional checks", "Obtain senior management approval"],
+    correctAnswer: 3,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 101,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Utility bill registration", "Student bank account", "Local grocery store account", "High-value transaction from high-risk country"],
+    correctAnswer: 3,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
+  },
+  {
+    id: 102,
+    question: "What is the main reason Enhanced Due Diligence (EDD) is applied?",
+    options: ["To satisfy marketing regulations", "For standard retail customers", "To improve customer service", "To mitigate risks from high-risk customers"],
+    correctAnswer: 3,
+    explanation: "EDD is applied to mitigate risks from high-risk customers who pose greater potential for money laundering or terrorist financing."
+  },
+  {
+    id: 103,
+    question: "Which of the following is NOT typically part of EDD?",
+    options: ["Additional documentation", "Lower frequency of monitoring", "Identifying source of wealth", "Senior management approval"],
+    correctAnswer: 1,
+    explanation: "EDD requires MORE frequent monitoring, not lower frequency. It includes senior management approval, additional documentation, and identifying source of wealth."
+  },
+  {
+    id: 104,
+    question: "When dealing with a PEP, what step is mandatory under EDD?",
+    options: ["Rely only on third-party reports", "Obtain senior management approval", "Ignore additional checks", "Send gifts to build relationship"],
+    correctAnswer: 1,
+    explanation: "Senior management approval is mandatory when establishing or continuing business relationships with Politically Exposed Persons (PEPs)."
+  },
+  {
+    id: 105,
+    question: "EDD is most likely required in which scenario?",
+    options: ["Student bank account", "Utility bill registration", "High-value transaction from high-risk country", "Local grocery store account"],
+    correctAnswer: 2,
+    explanation: "High-value transactions from high-risk countries typically trigger EDD requirements due to increased risk of money laundering."
   }
 ];
 
