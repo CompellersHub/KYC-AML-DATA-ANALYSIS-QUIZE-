@@ -1,21 +1,20 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Users, BookOpen, Shield } from "lucide-react";
-
 interface RoleSelectorProps {
   onSelectRole: (role: 'student' | 'facilitator') => void;
 }
-
-export const RoleSelector = ({ onSelectRole }: RoleSelectorProps) => {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
+export const RoleSelector = ({
+  onSelectRole
+}: RoleSelectorProps) => {
+  return <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
       <div className="max-w-4xl w-full">
         <div className="text-center mb-12">
           <div className="mb-6">
             <div className="w-20 h-20 bg-primary/10 rounded-full mx-auto flex items-center justify-center mb-4">
               <Shield className="h-10 w-10 text-primary" />
             </div>
-            <h1 className="text-4xl font-bold titans-gradient bg-clip-text text-transparent mb-4">
+            <h1 className="text-4xl font-bold titans-gradient bg-clip-text mb-4 text-sky-500">
               Titans Careers
             </h1>
             <h2 className="text-2xl font-semibold text-foreground mb-2">
@@ -57,11 +56,7 @@ export const RoleSelector = ({ onSelectRole }: RoleSelectorProps) => {
                   <span>Certification upon completion</span>
                 </div>
               </div>
-              <Button 
-                className="w-full titans-shadow hover:scale-105 transition-transform duration-200"
-                size="lg"
-                onClick={() => onSelectRole('student')}
-              >
+              <Button className="w-full titans-shadow hover:scale-105 transition-transform duration-200" size="lg" onClick={() => onSelectRole('student')}>
                 Enter as Student
               </Button>
             </CardContent>
@@ -96,12 +91,7 @@ export const RoleSelector = ({ onSelectRole }: RoleSelectorProps) => {
                   <span>Export and reporting</span>
                 </div>
               </div>
-              <Button 
-                variant="secondary"
-                className="w-full titans-shadow hover:scale-105 transition-transform duration-200"
-                size="lg"
-                onClick={() => onSelectRole('facilitator')}
-              >
+              <Button variant="secondary" className="w-full titans-shadow hover:scale-105 transition-transform duration-200" size="lg" onClick={() => onSelectRole('facilitator')}>
                 Enter as Facilitator
               </Button>
             </CardContent>
@@ -114,6 +104,5 @@ export const RoleSelector = ({ onSelectRole }: RoleSelectorProps) => {
           </p>
         </div>
       </div>
-    </div>
-  );
+    </div>;
 };
