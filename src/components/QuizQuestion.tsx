@@ -129,7 +129,7 @@ export const QuizQuestion = ({
 
             if (hasAnswered) {
               if (index === question.correctAnswer) {
-                isCorrect = true;
+                isCorrect = true;Save
                 buttonClasses += " bg-success/10 border-success/30 text-success-foreground hover:bg-success/20";
                 icon = <CheckCircle className="h-6 w-6 text-success" />;
               } else if (index === localSelectedAnswer && index !== question.correctAnswer) {
@@ -140,7 +140,7 @@ export const QuizQuestion = ({
                 buttonClasses += " opacity-60";
               }
             } else {
-              buttonClasses += " hover:bg-primary/5 hover:border-primary/30";
+              buttonClasses += " hover:bg-[#f9fafb] hover:border-primary/30";
               if (index === localSelectedAnswer) {
                 buttonClasses += " bg-primary/10 border-primary/30";
               }
@@ -163,7 +163,7 @@ export const QuizQuestion = ({
                     }`}>
                       {String.fromCharCode(65 + index)}
                     </div>
-                    <span className="flex-1 text-lg">{option}</span>
+                    <span className="flex-1 text-black text-lg">{option}</span>
                   </div>
                   {icon && (
                     <div className="animate-scale-in">
@@ -190,12 +190,12 @@ export const QuizQuestion = ({
 
         {/* Submit and Save buttons */}
         {(onSave || onSubmit) && (
-          <div className="flex justify-center space-x-4 mb-6 p-4 bg-muted/20 rounded-xl border border-border/30">
+          <div className="flex flex-col sm:flex-row justify-center sm:space-x-4 mb-6 p-4 bg-muted/20 rounded-xl border border-border/30">
             {onSave && (
               <Button
                 variant="outline"
                 onClick={onSave}
-                className="flex items-center space-x-2 px-6 py-3 hover:scale-105 transition-transform duration-200 hover:bg-accent/10"
+                className="flex mb-2 sm:mb-0 items-center space-x-2 px-6 py-3 hover:scale-105 transition-transform duration-200 hover:bg-accent/10"
                 size="lg"
               >
                 <Save className="h-5 w-5" />
@@ -205,7 +205,7 @@ export const QuizQuestion = ({
             {onSubmit && (
               <Button
                 onClick={onSubmit}
-                className="flex items-center space-x-2 px-6 py-3 hover:scale-105 transition-transform duration-200 shadow-lg"
+                className="flex mt-2 sm:mt-0 items-center space-x-2 px-6 py-3 hover:scale-105 transition-transform duration-200 shadow-lg"
                 size="lg"
               >
                 <Send className="h-5 w-5" />
@@ -215,7 +215,7 @@ export const QuizQuestion = ({
           </div>
         )}
 
-        <div className="flex justify-between items-center">
+        <div className="flex justify-between flex-wrap items-center">
           <Button
             variant="outline"
             onClick={onPrevious}
