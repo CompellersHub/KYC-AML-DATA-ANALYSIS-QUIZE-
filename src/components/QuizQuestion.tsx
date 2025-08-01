@@ -18,6 +18,7 @@ interface QuizQuestionProps {
   showResult?: boolean;
   onSave?: () => void;
   onSubmit?: () => void;
+  result?: number
 }
 
 export const QuizQuestion = ({
@@ -32,7 +33,8 @@ export const QuizQuestion = ({
   selectedAnswer,
   showResult = false,
   onSave,
-  onSubmit
+  onSubmit,
+  result
 }: QuizQuestionProps) => {
   const [localSelectedAnswer, setLocalSelectedAnswer] = useState<number | undefined>(selectedAnswer);
   const [hasAnswered, setHasAnswered] = useState(showResult);
@@ -56,7 +58,8 @@ export const QuizQuestion = ({
     onAnswer(question.id, answerIndex, isCorrect);
   };
 
-  const progress = (questionNumber / totalQuestions) * 100;
+  const getProgress = result > 0 ? result : questionNumber
+  const progress = (getProgress / totalQuestions) * 100;
   const isCorrectAnswer = hasAnswered && localSelectedAnswer === question.correctAnswer;
 
   return (
@@ -197,6 +200,7 @@ export const QuizQuestion = ({
                 onClick={onSave}
                 className="flex mb-2 sm:mb-0 items-center space-x-2 px-6 py-3 hover:scale-105 transition-transform duration-200 hover:bg-accent/10"
                 size="lg"
+                disabled={result>0?false:true}
               >
                 <Save className="h-5 w-5" />
                 <span>Save & Exit</span>

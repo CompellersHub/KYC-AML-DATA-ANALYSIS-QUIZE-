@@ -13,6 +13,12 @@ export interface QuizCategory {
   questions: Question[];
 }
 
+export interface QuizResult {
+    questionId: number;
+    selectedAnswer: number;
+    isCorrect: boolean;
+}
+
 // Generate 100 AML questions
 export const amlQuestions: Question[] = [
   {

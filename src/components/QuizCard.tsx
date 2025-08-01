@@ -14,7 +14,7 @@ export const QuizCard = ({ category, onStart, completedQuestions = 0 }: QuizCard
   const isCompleted = completedQuestions === category.questions.length;
 
   return (
-    <Card className="group relative overflow-hidden p-6 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 border-2 hover:border-primary/20 hover:-translate-y-1">
+    <Card className="group relative overflow-hidden p-3 sm:p-6 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 border-2 hover:border-primary/20 hover:-translate-y-1">
       {/* Background gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
       
@@ -50,7 +50,7 @@ export const QuizCard = ({ category, onStart, completedQuestions = 0 }: QuizCard
         <div className="mb-6">
           <div className="flex justify-between text-sm text-muted-foreground mb-3">
             <span className="font-medium">{category.questions.length} Questions</span>
-            <span className="font-medium">{completedQuestions}/{category.questions.length} Completed</span>
+            {/* <span className="font-medium">{completedQuestions}/{category.questions.length} Completed</span> */}
           </div>
           <div className="relative">
             <div className="w-full bg-secondary/50 rounded-full h-3 overflow-hidden">

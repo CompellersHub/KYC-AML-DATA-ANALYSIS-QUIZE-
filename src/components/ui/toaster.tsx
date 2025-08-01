@@ -23,11 +23,11 @@ export function Toaster() {
               )}
             </div>
             {action}
-            <ToastClose />
+            <ToastClose  />
           </Toast>
         )
       })}
-      <ToastViewport />
+      <ToastViewport style={{top: 0}} className=" h-fit" />
     </ToastProvider>
   )
 }
