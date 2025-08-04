@@ -1,12 +1,14 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Users, BookOpen, Shield } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 interface RoleSelectorProps {
   onSelectRole: (role: 'student' | 'facilitator') => void;
 }
 export const RoleSelector = ({
   onSelectRole
 }: RoleSelectorProps) => {
+  const navigate = useNavigate()
   return <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-muted/20 p-4">
       <div className="max-w-4xl w-full">
         <div className="text-center mb-12">
@@ -91,7 +93,7 @@ export const RoleSelector = ({
                   <span>Export and reporting</span>
                 </div>
               </div>
-              <Button variant="secondary" className="w-full titans-shadow hover:scale-105 transition-transform duration-200" size="lg" onClick={() => onSelectRole('facilitator')}>
+              <Button variant="secondary" className="w-full titans-shadow hover:scale-105 transition-transform duration-200" size="lg" onClick={() => navigate('/facilitator')}>
                 Enter as Facilitator
               </Button>
             </CardContent>
