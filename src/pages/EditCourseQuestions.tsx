@@ -296,7 +296,7 @@ const EditCourseQuestions = () => {
         )}
       </div>
 
-      <div className="w-full absolute bottom-0 px-10 md:h-1/2 lg:w-1/3 flex justify-between items-end pb-12">
+      <div className="w-full fixed bottom-0 px-10 lg:w-1/3 flex justify-between items-end pb-12">
         <Button
           variant="outline"
           onClick={handlePrevious}
