@@ -10,8 +10,10 @@ interface QuizCardProps {
 }
 
 export const QuizCard = ({ category, onStart, completedQuestions = 0 }: QuizCardProps) => {
-  const progress = (completedQuestions / category.questions.length) * 100;
-  const isCompleted = completedQuestions === category.questions.length;
+  const progress = (completedQuestions / category.questions) * 100;
+  const isCompleted = completedQuestions === category.questions;
+
+  // console.log('progress -->', completedQuestions, category)
 
   return (
     <Card className="group relative overflow-hidden p-3 sm:p-6 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 border-2 hover:border-primary/20 hover:-translate-y-1">
@@ -34,7 +36,7 @@ export const QuizCard = ({ category, onStart, completedQuestions = 0 }: QuizCard
             </div>
             <div className="flex-1">
               <h3 className="text-xl font-bold text-card-foreground mb-2 group-hover:text-primary transition-colors duration-300">
-                {category.name}
+                {category.description}
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">{category.description}</p>
             </div>
@@ -49,7 +51,7 @@ export const QuizCard = ({ category, onStart, completedQuestions = 0 }: QuizCard
         
         <div className="mb-6">
           <div className="flex justify-between text-sm text-muted-foreground mb-3">
-            <span className="font-medium">{category.questions.length} Questions</span>
+            <span className="font-medium">{category.questions} Questions</span>
             {/* <span className="font-medium">{completedQuestions}/{category.questions.length} Completed</span> */}
           </div>
           <div className="relative">

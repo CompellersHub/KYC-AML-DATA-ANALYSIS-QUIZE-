@@ -12,6 +12,7 @@ export enum CONSTANTS {
 interface EntitySchema {
   category: QuizCategory
   results: QuizResult[],
+  // categoryId: string
 }
 
 class MyindexedDB {

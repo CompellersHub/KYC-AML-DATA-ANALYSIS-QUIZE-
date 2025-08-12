@@ -58,7 +58,7 @@ const versionReducer = createSlice({
           })
           .addCase(updateKeyAsync.rejected, (state, action) => {
             console.log(action.error);
-            alert(action.error.message)
+            // alert(action.error.message)
           })
           .addCase(removeKeyAsync.pending, (state, action) => {
             // alert(action.meta.arg)

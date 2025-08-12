@@ -10,7 +10,7 @@ export interface QuizCategory {
   id: string;
   name: string;
   description: string;
-  questions: Question[];
+  questions: Question[]|any;
 }
 
 export interface QuizResult {
