@@ -37,7 +37,7 @@ const QuizPage = () => {
     // for restart purpose clear saved quiz data
     if (quizId) {
       localStorage.removeItem(id);
-      dispatch(deleteStoreKey(id));
+      dispatch(removeKeyAsync(id));
       db.deleteData(CONSTANTS.OBJECT_STORE, Number(quizId));
     }
     if (quizResults.length > 0) {
