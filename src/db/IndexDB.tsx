@@ -1,5 +1,5 @@
 import { Question, QuizCategory, QuizResult } from "@/data/quizData"
-import {  updateKeyAsync } from "../redux/dbVersionReducer"
+// import {  updateKeyAsync } from "../redux/dbVersionReducer"
 import { store } from "../redux/store"
 
 
@@ -12,6 +12,7 @@ export enum CONSTANTS {
 interface EntitySchema {
   category: QuizCategory
   results: QuizResult[],
+  startAt?: Date
   // categoryId: string
 }
 
@@ -121,7 +122,7 @@ class MyindexedDB {
     };
 
     request.onsuccess = (e: any) => {
-      store.dispatch(updateKeyAsync(null))
+      // store.dispatch(updateKeyAsync(null))
       resolve(`Object store with key ${id} deleted`);
     };
   });

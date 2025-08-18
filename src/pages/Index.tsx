@@ -26,6 +26,7 @@ const Index = () => {
     { type: "aml-fundamentals", name: "AML Fundamentals" },
     { type: "kyc-compliance", name: "KYC Compliance" },
     { type: "sanctions-screening", name: "Sanctions Screening" },
+    { type: "data-analysis", name: "Data Analysis"}
   ];
   const { version } = useSelector((state: any) => state?.indexdb);
   const db = new MyindexedDB(CONSTANTS.Db_NAME, CONSTANTS.STORE_NAME, version);
@@ -68,12 +69,13 @@ const Index = () => {
     })
   };
 
+  console.log('quizes -->', quizCategory)
+
   useEffect(() => {
     if (quizCategory.length < 1) {
-      for (let i = 0; i < searchByCategory.length; i++) {
-        const element = searchByCategory[i];
+      searchByCategory.forEach((element) => {
         getQuizDataCategory(element.type);
-      }
+      });
     }
   }, [quizCategory]);
 
@@ -120,7 +122,7 @@ const Index = () => {
                 <BookOpen className="h-6 w-6 text-primary" />
               </div>
               <h3 className="font-bold text-lg text-foreground mb-2">
-                300+ Questions
+                150+ Questions
               </h3>
               <p className="text-muted-foreground">
                 Comprehensive question bank
@@ -150,7 +152,7 @@ const Index = () => {
 
           {loading ? (
             <LoadingSpinner isVisible={true} className="py-14" width="80" />
-          ) : errorDetails !== null ? (
+          ) : errorDetails !== null && quizCategory.length < 1 ? (
             <p className="text-center font-thin">{errorDetails}</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -7,7 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { removeKeyAsync, updateKeyAsync } from "@/redux/dbVersionReducer";
+import { removeKeyAsync, updateStoreKey } from "@/redux/dbVersionReducer";
 import { useFetch } from "@/api/useFetch";
 import { useToast } from "@/hooks/use-toast";
 import LoadingSpinner from "@/components/ui/spinner";
@@ -16,7 +16,7 @@ import Modal from "@/components/Modal";
 const QuizPage = () => {
   const { id } = useParams();
   const quizId = localStorage.getItem(id);
-  const startAt = new Date();
+  let startAt = new Date();
   const { version, key } = useSelector((state: any) => state?.indexdb);
   const [currentCategory, setCurrentCategory] = useState<
     QuizCategory | null | any
@@ -37,7 +37,7 @@ const QuizPage = () => {
     // for restart purpose clear saved quiz data
     if (quizId) {
       localStorage.removeItem(id);
-      dispatch(removeKeyAsync(id));
+      dispatch(deleteStoreKey(id));
       db.deleteData(CONSTANTS.OBJECT_STORE, Number(quizId));
     }
     if (quizResults.length > 0) {
@@ -71,23 +71,28 @@ const QuizPage = () => {
       const categoryId = id;
       if (data?.status == 200) {
         const { id, ...otherData } = data.data;
-        console.log("----->", otherData, id);
         setLoading(false)
         // if (otherData.category.id == categoryId) {
+        startAt = otherData.startAt
         setCurrentCategory(otherData.category);
         setQuizResults(otherData.results);
         setCurrentQuestionIndex(otherData.results.length);
-        dispatch(updateKeyAsync({ key: categoryId, id }));
+        dispatch(updateStoreKey({ key: categoryId, id }));
         // }
+        return
       }
+      localStorage.removeItem(categoryId)
+      fetchQuizQuestions()
     } else fetchQuizQuestions();
   };
-
+  let count = 0
   useEffect(() => {
     if (id) {
+      count =+1
       getQuizSavedData();
     }
   }, [id]);
+  console.log('rerendring, count --->', count)
 
   const handleNext = async () => {
     if (!currentCategory) return;
@@ -183,12 +188,12 @@ const QuizPage = () => {
     const quizCategoryId = id;
     if (quizId == null) {
       const res: any = await db.addData(
-        { category: currentCategory, results: quizResults },
+        { category: currentCategory, results: quizResults, startAt },
         CONSTANTS.OBJECT_STORE
       );
       const { id } = res;
       localStorage.setItem(quizCategoryId, id);
-      dispatch(updateKeyAsync({ key: quizCategoryId, id }));
+      dispatch(updateStoreKey({ key: quizCategoryId, id }));
       toast({
         title: "Quiz Saved",
         description: "Your quiz progress has been saved",
@@ -217,15 +222,13 @@ const QuizPage = () => {
     const score =
       quizResults.filter((x) => x.isCorrect).length * scorePerQuestion;
     const completedAt = new Date();
-    const isStartDateNow = localStorage.getItem(id) == null ? true : false;
     const requestObject = {
       completedAt,
       score: Math.min(Math.round(score), 100),
       student: "688cae37da6c33438d146ace",
-      startAt: isStartDateNow ? startAt : currentCategory.startAt,
+      startAt,
       questionType: id,
     };
-
 
     try {
       const res = await fetchData({
@@ -235,7 +238,8 @@ const QuizPage = () => {
       });
       if (res.success) {
         if(quizId !== null){
-          await db.deleteData(CONSTANTS.OBJECT_STORE, Number(quizId));
+          const delReq = await db.deleteData(CONSTANTS.OBJECT_STORE, Number(quizId));
+          console.log('response -->', delReq)
           localStorage.remove(id);
           dispatch(removeKeyAsync(id));
         }
