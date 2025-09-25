@@ -16,7 +16,7 @@ const Header = ({onClick}:HeaderProps) => {
               </h1> */}
               <p className="text-muted-foreground">Titans Training & Certification Platform</p>
             </div>
-            <Button 
+            {/* <Button 
               variant="outline"
               onClick={onClick}
               className="flex items-center space-x-2"
@@ -26,7 +26,7 @@ const Header = ({onClick}:HeaderProps) => {
               <span>Switch Role</span></> : 
               <span>Results</span>
               }
-            </Button>
+            </Button> */}
           </div>
         </div>
       </div>

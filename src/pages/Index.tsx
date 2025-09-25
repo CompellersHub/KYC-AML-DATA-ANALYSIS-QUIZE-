@@ -80,16 +80,16 @@ const Index = () => {
   }, [quizCategory]);
 
   // Show role selector if no role is selected
-  if (!userRole) {
-    return <RoleSelector onSelectRole={setUserRole} />;
-  }
+  // if (!userRole) {
+  //   return <RoleSelector onSelectRole={setUserRole} />;
+  // }
 
   console.log('result -->', quizResult)
 
   // Student dashboard - main categories view
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
-      <Header onClick={() => setUserRole(null)} />
+      <Header  />
 
       <div className="max-w-6xl mx-auto grow sm:px-6 py-8">
         {/* <div className="text-center mb-12">

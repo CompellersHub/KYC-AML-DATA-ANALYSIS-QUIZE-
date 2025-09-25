@@ -15,6 +15,8 @@ import { useToast } from "@/hooks/use-toast";
 import Modal from "@/components/Modal";
 import { useFetch } from "@/api/useFetch";
 import LoadingSpinner from "@/components/ui/spinner";
+import { AddNewQuestion } from "@/components/AddQuestion";
+import { EditQuestion } from "@/components/EditQuestion";
 
 const EditCourseQuestions = () => {
   const { id } = useParams();
@@ -30,12 +32,12 @@ const EditCourseQuestions = () => {
   const [isAddQuestion, setIsAddQuestion] = useState(false);
   const [isfetchingNextPage, setisFetchingNextPage] = useState(false);
   const [isSubmit, setIsSubmit] = useState(false);
-  const [newQuestion, setNewQuestion] = useState<any|null>(null);
-  const [isAddingQuestion,setIsAddingQuestion] = useState(false)
+  const [newQuestion, setNewQuestion] = useState<any | null>(null);
+  const [isAddingQuestion, setIsAddingQuestion] = useState(false)
   const [option, setOption] = useState<string>(null);
-  const [deleteOpen,setDeleteOpen] = useState(false)
+  const [deleteOpen, setDeleteOpen] = useState(false)
   const optionInput = useRef(null);
-  const [isChangeSuccess,setIsChangeSuccessful] = useState<boolean|null>(null)
+  const [isChangeSuccess, setIsChangeSuccessful] = useState<boolean | null>(null)
 
   const fetchQuizQuestions = async () => {
     try {
@@ -53,8 +55,9 @@ const EditCourseQuestions = () => {
   };
 
   useEffect(() => {
-    if(isChangeSuccess == null || isChangeSuccess){
-    fetchQuizQuestions();}
+    if (isChangeSuccess == null || isChangeSuccess) {
+      fetchQuizQuestions();
+    }
   }, [isChangeSuccess]);
 
   useEffect(() => {
@@ -72,11 +75,6 @@ const EditCourseQuestions = () => {
       };
       return prev;
     });
-  };
-
-  const handleAddNewQuestion = (event) => {
-    const { value, name } = event.target;
-    setNewQuestion({ ...newQuestion, [name]: value });
   };
 
   const handleNext = async () => {
@@ -146,56 +144,47 @@ const EditCourseQuestions = () => {
     setIsAddQuestion(true);
   };
 
-  console.log(
-    "new question--->",
-    newQuestion
-  );
-
-  function handleAddOption(): void {
-    if(newQuestion?.options?.length == 4 || option == null)return
-    let arrOptions = newQuestion?.options ? [...newQuestion?.options, option] : []
-    if(!newQuestion?.options){
-      arrOptions.push(option)
-    }
-    setNewQuestion({...newQuestion, options: arrOptions});
-    optionInput.current.value = "";
-    setOption(null)
-  }
-
-  async function handSubmitNewQuestion(): Promise<void> {
+  async function handleSubmitNewQuestion() {
     let errors = []
-    Object.entries(newQuestion).forEach(([key,value],index) => {
-      if(Array.isArray(value)){
-        if(value.includes('') || value.length < 4){
+    Object.entries(newQuestion).forEach(([key, value], index) => {
+      if (Array.isArray(value)) {
+        if ((value.includes('') || value.length < 4) && key == 'options') {
           errors.push({
-        title: `Incomplete Options`,
-        description: "Please make sure options provided are up to 4.",
-      })
+            title: `Incomplete Options`,
+            description: "Please make sure options provided are up to 4.",
+          })
+        }else if(value.length < 1){
+          errors.push({
+            title: `No Answer`,
+            description: "Please select an answer for this question.",
+          })
         }
-      }else {
-        if(value  == ''){
-      errors.push({
-        title: `"Missing Field"`,
-        description: "All fields are required.",
-      })
-    }}
+      } else {
+        if (value == '') {
+          errors.push({
+            title: `"Missing Field"`,
+            description: "All fields are required.",
+          })
+        }
+      }
     })
 
-    if(errors.length>0){
-      errors.map(x => (toast({title: x.title, description: x.description, variant: 'destructive'})))
+    if (errors.length > 0) {
+      errors.map(x => (toast({ title: x.title, description: x.description, variant: 'destructive' })))
       return
     }
     setIsAddingQuestion(true)
     setIsChangeSuccessful(false)
     try {
-      const res = await fetchData({method: "POST",url: 'quiz', data: {...newQuestion, type: id}})
-      if(res.success){
-        toast({title: "Success", description: "Question added successfuly"})
+      const res = await fetchData({ method: "POST", url: 'quiz', data: { ...newQuestion, type: id } })
+      if (res.success) {
+        toast({ title: "Success", description: "Question added successfuly" })
+        setNewQuestion(null)
         setIsAddQuestion(false)
         setIsChangeSuccessful(true)
       }
     } catch (error) {
-     toast({
+      toast({
         title: "Error creating question",
         description: error?.response?.data?.message || error?.message,
       });
@@ -204,21 +193,21 @@ const EditCourseQuestions = () => {
     }
   }
 
-  const [isDeleting,setIsDeleting] = useState(false)
-  const [deleteIdx,setDeleteIdx] = useState(null)
-  const handleDeleteQuestion = async() => {
+  const [isDeleting, setIsDeleting] = useState(false)
+  const [deleteIdx, setDeleteIdx] = useState(null)
+  const handleDeleteQuestion = async () => {
     setIsChangeSuccessful(false)
     setIsDeleting(true)
 
-      try {
-      const res = await fetchData({method: "DELETE",url: `quiz/${questions?.docs[deleteIdx]?.id}`, data: {...newQuestion, type: id}})
-      if(res.success){
-        toast({title: "Success", description: "Question deleted successfuly"})
+    try {
+      const res = await fetchData({ method: "DELETE", url: `quiz/${questions?.docs[deleteIdx]?.id}`, data: { ...newQuestion, type: id } })
+      if (res.success) {
+        toast({ title: "Success", description: "Question deleted successfuly" })
         setDeleteOpen(false)
         setIsChangeSuccessful(true)
       }
     } catch (error) {
-     toast({
+      toast({
         title: "Error deleting question",
         description: error?.response?.data?.message || error?.message,
       });
@@ -258,7 +247,7 @@ const EditCourseQuestions = () => {
                 <CardHeader>
                   <div className="flex justify-between items-center">
                     <CardTitle className="text-lg">{item?.question}</CardTitle>
-                    <Button onClick={() => {setDeleteIdx(index);setDeleteOpen(true)}} className="p-2 h-fit"><X /></Button>
+                    <Button onClick={() => { setDeleteIdx(index); setDeleteOpen(true) }} className="p-2 h-fit"><X /></Button>
                   </div>
                   <div className="flex flex-col justify-start">
                     {item?.options.map((ans: any, index: number) => (
@@ -321,102 +310,43 @@ const EditCourseQuestions = () => {
       {/* delete question */}
       <Modal isNotModal={isDeleting} title="Are you sure you want to delete this question?" size="sm" isOpen={deleteOpen} onClose={() => setDeleteOpen(false)}>
         <>
-        <div className="py-10 justify-center items-center flex-1">
-          {!isDeleting && <div >
-            <p className="text-center text-gray-500">{questions?.docs[deleteIdx]?.question}</p>
-            <div className="flex justify-center items-center mt-5">
-            <Button onClick={() => setDeleteOpen(false)} className="bg-red-500 mx-2">No</Button>
-            <Button onClick={handleDeleteQuestion} className="mx-2">Yes</Button></div>
-          </div>}
-        </div>
-        {isDeleting && <div className="min-h-screen flex justify-center items-center"><LoadingSpinner color="#fff" isVisible={isDeleting} /></div>}</>
+          <div className="py-10 justify-center items-center flex-1">
+            {!isDeleting && <div >
+              <p className="text-center text-gray-500">{questions?.docs[deleteIdx]?.question}</p>
+              <div className="flex justify-center items-center mt-5">
+                <Button onClick={() => setDeleteOpen(false)} className="bg-red-500 mx-2">No</Button>
+                <Button onClick={handleDeleteQuestion} className="mx-2">Yes</Button></div>
+            </div>}
+          </div>
+          {isDeleting && <div className="min-h-screen flex justify-center items-center"><LoadingSpinner color="#fff" isVisible={isDeleting} /></div>}</>
       </Modal>
 
-            {/* modal to add new question */}
-      <Modal
-        isOpen={isAddQuestion}
-        onClose={() => {
-          setIsAddQuestion(false);
-          setNewQuestion(null);
-        }}
-        size="2xl"
-      >
-        <>
-          <div className="p-2 flex flex-col flex-1 text-wrap">
-            <label className="text-gray-500">Question</label>
-            <input
-              disabled={isAddingQuestion}
-              name="question"
-              className="w-full text-gray-500 mt-3 min-h-10 border rounded-md px-3 focus:outline-none"
-              onChange={handleAddNewQuestion}
-            />
-          </div>
-
-          <div className="p-2 flex flex-col flex-1 text-wrap">
-            <label className="text-gray-500">Explanation</label>
-            <textarea
-              disabled={isAddingQuestion}
-              name="explanation"
-              className="w-full text-gray-500 mt-3 py-2 border rounded-md px-3 focus:outline-none"
-              onChange={handleAddNewQuestion}
-            />
-          </div>
-
-          <div className="p-2 flex-col flex">
-            <label className="text-gray-500">Answer</label>
-            <select
-              disabled={isAddingQuestion}
-              name="correctAnswer"
-              onChange={handleAddNewQuestion}
-              className="w-[100px] text-gray-500 mt-3 min-h-10 text-wrap border rounded-md px-3 focus:outline-none"
-            >
-              <option value="0">A</option>
-              <option value="1">B</option>
-              <option value="2">C</option>
-              <option value="3">D</option>
-            </select>
-          </div>
-
-          <div className="p-2 flex-col flex">
-            <label>Options</label>
-            <div className="flex flex-row mt-3 justify-between items-center space-x-3">
-              <input
-                disabled={isAddingQuestion}
-                className="w-[80%] min-[376px]:grow text-gray-500 min-h-10 text-wrap border rounded-md px-3 focus:outline-none"
-                onChange={(event) => setOption(event.target.value)}
-                ref={optionInput}
-              />
-              <Button onClick={handleAddOption} className=" mb-0">
-                <Plus />
-              </Button>
-            </div>
-            {newQuestion?.options &&
-              newQuestion?.options.map((value, index) => (<input className="mt-2 px-2 border rounded-md text-gray-500 focus:outline-none min-h-10" key={index} defaultValue={value} onChange={(event) => setNewQuestion(prev => {
-                prev.options[index] = event.target.value
-                return prev
-              })}/>))}
-          </div>
-
-          <div className="space-y-2 flex justify-center items-center">
-            <Button
-              onClick={handSubmitNewQuestion}
-              disabled={isSubmit}
-              variant="outline"
-              size="sm"
-              className="lg:w-1/2 w-[200px] bg-blue-400 text-white hover:bg-blue-400 mt-5"
-            >
-              {isAddingQuestion ? (
-                <LoadingSpinner width="15" isVisible={isAddingQuestion} />
-              ) : (
-                "Submit"
-              )}
-            </Button>
-          </div>
-        </>
-      </Modal>
+      {/* modal to add new question */}
+      <AddNewQuestion modalTitle="New Question" isOpen={isAddQuestion} onClose={() => {
+        setIsAddQuestion(false);
+        setNewQuestion(null);
+      }}
+        onSubmit={handleSubmitNewQuestion}
+        isSubmit={isAddingQuestion}
+        question={newQuestion}
+        setQuestion={setNewQuestion}
+      />
 
       {/* modal to edit question */}
-      {!loading && errorDetails == null && (
+
+      <EditQuestion 
+        isOpen={modalOpen}
+        onClose={() => {
+            setModalOpen(false);
+            setEditQuestionIndex(undefined);
+          }}
+        modalSize="2xl"
+        editQuestionIndex={editQuestionIndex}
+        questions={questions}
+        setQuestions={setQuestions}
+        modalTitle={questions?.docs[editQuestionIndex]?.correctAnswer}
+      />
+      {/* {!loading && errorDetails == null && (
         <Modal
           isOpen={modalOpen}
           onClose={() => {
@@ -503,11 +433,11 @@ const EditCourseQuestions = () => {
             </div>
           </>
         </Modal>
-      )}
+      )} */}
 
       {/* modal display when fetching next page */}
       {isfetchingNextPage && (
-        <Modal isNotModal={true} onClose={() => {}} isOpen={isfetchingNextPage}>
+        <Modal isNotModal={true} onClose={() => { }} isOpen={isfetchingNextPage}>
           <LoadingSpinner
             color=" #60a5fa"
             width="40"
